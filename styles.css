@@ -222,6 +222,21 @@ html.is-roll .up .slot.pic.photo { --h: min(82vh, 53vw); top: calc(100vh - 40px 
 html.is-roll .me-tbc.steps-place { width: min(520px, 36vw); }
 html:not(.is-roll) .up { align-items: end; border-bottom: 3px solid var(--color-text); }
 
+/* The fire alarm: two streams, one signal path. Plain grid, arrows drawn between the boxes. */
+.signal h4 { font: 700 23px/1.2 var(--font-display), "Arial Narrow", sans-serif; margin-bottom: 16px; }
+.signal ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 24px 48px; }
+.signal li { position: relative; border: 3px solid var(--color-text); background: var(--color-background); padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; }
+.signal b { font: 700 30px/1.05 var(--font-display), "Arial Narrow", sans-serif; margin-bottom: 8px; } .signal span { font-size: 16px; line-height: 1.4; }
+.s-cam { grid-area: 1 / 1; } .s-ai { grid-area: 1 / 2; } .s-sen { grid-area: 2 / 1; } .s-esp { grid-area: 2 / 2; } .s-fb { grid-area: 1 / 3 / 3 / 4; } .signal .s-app { grid-area: 1 / 4 / 3 / 5; background: var(--color-text); color: var(--color-background); }
+.signal li:not(.s-app)::before { content: ""; position: absolute; left: 100%; top: calc(50% - 1.5px); width: 45px; height: 3px; margin-left: 3px; background: var(--color-text); }
+.signal li:not(.s-app)::after { content: ""; position: absolute; left: calc(100% + 34px); top: calc(50% - 9px); border: 9px solid transparent; border-left: 14px solid var(--color-text); border-right: 0; }
+.watch dl { margin: 0; } .watch dl > div { padding: 10px 0; border-top: 2px solid currentColor; } .watch dt { font-weight: 700; font-size: 18px; } .watch dd { margin: 0; font-size: 18px; }
+#solo-build .row { max-width: 836px; }
+html.is-roll .signal { width: min(1240px, 92vw); height: 100%; display: flex; flex-direction: column; } html.is-roll .signal h4 { font-size: min(46px, 5vh); line-height: 1; margin-bottom: min(20px, 2.2vh); }
+html.is-roll .signal ol { flex: 1; min-height: 0; gap: min(28px, 3vh) 54px; } html.is-roll .signal li { padding: min(20px, 2vh) 20px; } html.is-roll .signal li:not(.s-app)::before { width: 51px; } html.is-roll .signal li:not(.s-app)::after { left: calc(100% + 40px); }
+html.is-roll .signal b { font-size: min(40px, 4.4vh); } html.is-roll .signal span { font-size: min(20px, 2.3vh); line-height: 1.35; }
+html.is-roll .f.watch dl > div { padding: min(14px, 1.5vh) 0; } html.is-roll .watch dt { font-size: min(27px, 3vh); line-height: 1.2; } html.is-roll .watch dd { font-size: min(23px, 2.6vh); line-height: 1.35; }
+
 /* generated: laptop-size windows only */
 .screen-gate { display: none; }
 @media screen and (max-width: 1023.98px) {
